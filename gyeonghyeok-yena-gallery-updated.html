@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>우리의 100일 갤러리</title>
+  <style>
+    /* ==============================
+       Couple 100-Day Gallery Website
+       - Single HTML file
+       - Embedded CSS + JavaScript
+       - Easy to customize
+       ============================== */
+
+    :root {
+      --pink-1: #FFD6E8;
+      --pink-2: #FFC8DD;
+      --lavender-1: #E4C1F9;
+      --lavender-2: #D0B3F5;
+      --peach-1: #FFAFCC;
+      --peach-2: #FFC4DD;
+      --bg-1: #FFF8F0;
+      --bg-2: #FFFBF5;
+      --text: #5A5A5A;
+      --white: rgba(255, 255, 255, 0.72);
+      --white-strong: rgba(255, 255, 255, 0.92);
+      --shadow: 0 12px 30px rgba(208, 179, 245, 0.18);
+      --shadow-soft: 0 10px 24px rgba(255, 200, 221, 0.18);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 18px;
+      --radius-sm: 14px;
+      --max-width: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(255, 214, 232, 0.55), transparent 30%),
+        radial-gradient(circle at top right, rgba(228, 193, 249, 0.45), transparent 28%),
+        linear-gradient(180deg, var(--bg-1), var(--bg-2));
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: min(calc(100% - 32px), var(--max-width));
+      margin: 0 auto;
+    }
+
+    /* Floating hearts background */
+    .bg-blur {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(20px);
+      opacity: 0.45;
+      animation: floatBlob 14s ease-in-out infinite;
+    }
+
+    .blob.one {
+      width: 280px;
+      height: 280px;
+      background: rgba(255, 200, 221, 0.55);
+      top: 2%;
+      left: -70px;
+    }
+
+    .blob.two {
+      width: 360px;
+      height: 360px;
+      background: rgba(228, 193, 249, 0.34);
+      top: 28%;
+      right: -120px;
+      animation-delay: -4s;
+    }
+
+    .blob.three {
+      width: 240px;
+      height: 240px;
+      background: rgba(255, 175, 204, 0.28);
+      bottom: 6%;
+      left: 12%;
+      animation-delay: -8s;
+    }
+
+    @keyframes floatBlob {
+      0%, 100% { transform: translateY(0px) translateX(0px) scale(1); }
+      50% { transform: translateY(-18px) translateX(14px) scale(1.05); }
+    }
+
+    /* Header / hero */
+    .hero {
+      padding: 28px 0 18px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      padding: 14px 18px;
+      border: 1px solid rgba(255,255,255,0.5);
+      background: rgba(255,255,255,0.4);
+      backdrop-filter: blur(10px);
+      border-radius: 999px;
+      box-shadow: var(--shadow-soft);
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.02em;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav a {
+      padding: 10px 14px;
+      border-radius: 999px;
+      transition: 0.25s ease;
+      font-size: 0.95rem;
+    }
+
+    .nav a:hover {
+      background: rgba(255,255,255,0.66);
+      transform: translateY(-1px);
+    }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(255, 214, 232, 0.92), rgba(228, 193, 249, 0.85) 52%, rgba(255, 196, 221, 0.92));
+      border-radius: 34px;
+      padding: 56px 28px 34px;
+      box-shadow: var(--shadow);
+      isolation: isolate;
+    }
+
+    .hero-card::before,
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.22);
+      z-index: -1;
+    }
+
+    .hero-card::before {
+      width: 320px;
+      height: 320px;
+      top: -120px;
+      right: -80px;
+    }
+
+    .hero-card::after {
+      width: 220px;
+      height: 220px;
+      bottom: -90px;
+      left: -60px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.95fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.62);
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4vw, 4rem);
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+      color: #4f4a52;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 650px;
+      font-size: 1.03rem;
+      color: rgba(90, 90, 90, 0.92);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      font: inherit;
+      padding: 13px 18px;
+      border-radius: 999px;
+      transition: 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn.primary {
+      background: var(--white-strong);
+      color: #4f4a52;
+      font-weight: 700;
+    }
+
+    .btn.secondary {
+      background: rgba(255,255,255,0.26);
+      color: #4f4a52;
+      border: 1px solid rgba(255,255,255,0.38);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .counter-card {
+      background: rgba(255,255,255,0.5);
+      border: 1px solid rgba(255,255,255,0.48);
+      backdrop-filter: blur(10px);
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .counter-label {
+      font-size: 0.95rem;
+      font-weight: 700;
+      opacity: 0.88;
+      margin-bottom: 10px;
+    }
+
+    .counter-value {
+      font-size: clamp(2.8rem, 7vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.06em;
+      color: #4f4a52;
+      margin-bottom: 10px;
+    }
+
+    .counter-sub {
+      font-size: 0.97rem;
+      opacity: 0.86;
+      margin-bottom: 22px;
+    }
+
+    .counter-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .meta-box {
+      background: rgba(255,255,255,0.66);
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .meta-title {
+      font-size: 0.85rem;
+      opacity: 0.74;
+      margin-bottom: 4px;
+    }
+
+    .meta-value {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    section {
+      padding: 44px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(1.5rem, 2.6vw, 2.4rem);
+      letter-spacing: -0.03em;
+    }
+
+    .section-desc {
+      margin: 8px 0 0;
+      opacity: 0.85;
+      max-width: 700px;
+    }
+
+    /* Stats strip */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .stat-card {
+      background: rgba(255,255,255,0.6);
+      border: 1px solid rgba(255,255,255,0.6);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .stat-card .label {
+      font-size: 0.9rem;
+      opacity: 0.72;
+      margin-bottom: 8px;
+    }
+
+    .stat-card .value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    /* Gallery */
+    .gallery-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-note {
+      font-size: 0.95rem;
+      opacity: 0.8;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .gallery-card {
+      position: relative;
+      overflow: hidden;
+      background: rgba(255,255,255,0.82);
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,0.8);
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+      cursor: pointer;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 34px rgba(208, 179, 245, 0.22);
+    }
+
+    .card-media {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffe3ee, #f2e2ff);
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .gallery-card:hover .card-media img {
+      transform: scale(1.06);
+    }
+
+    .card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 46%, rgba(90,90,90,0.08) 100%);
+      pointer-events: none;
+    }
+
+    .card-count-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.9);
+      color: #4f4a52;
+      font-size: 0.84rem;
+      font-weight: 800;
+      box-shadow: 0 8px 18px rgba(208, 179, 245, 0.24);
+      backdrop-filter: blur(8px);
+    }
+
+    .card-body {
+      padding: 16px 16px 18px;
+    }
+
+    .card-date {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 214, 232, 0.55);
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+    }
+
+    .card-text {
+      margin: 0;
+      font-size: 0.95rem;
+      opacity: 0.88;
+    }
+
+    /* Timeline note */
+    .love-note {
+      background: rgba(255,255,255,0.62);
+      border: 1px solid rgba(255,255,255,0.64);
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .love-note p {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    /* Footer */
+    footer {
+      padding: 18px 0 36px;
+    }
+
+    .footer-box {
+      background: rgba(255,255,255,0.62);
+      border: 1px solid rgba(255,255,255,0.64);
+      border-radius: 24px;
+      padding: 18px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      font-size: 0.95rem;
+    }
+
+    /* Back to top */
+    .back-to-top {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--pink-2), var(--lavender-2));
+      color: #fff;
+      box-shadow: 0 12px 30px rgba(208, 179, 245, 0.35);
+      font-size: 1.1rem;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: 0.28s ease;
+      z-index: 30;
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    /* Modal / Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(58, 48, 61, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.28s ease;
+      z-index: 100;
+    }
+
+    .lightbox.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox-dialog {
+      width: min(920px, 100%);
+      background: rgba(255,255,255,0.96);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 28px 60px rgba(0,0,0,0.25);
+      transform: translateY(12px) scale(0.98);
+      transition: 0.28s ease;
+    }
+
+    .lightbox.show .lightbox-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .lightbox-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      min-height: 420px;
+    }
+
+    .lightbox-image-wrap {
+      background: linear-gradient(135deg, #ffe4ef, #efe2ff);
+      min-height: 320px;
+    }
+
+    .lightbox-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .lightbox-content {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .lightbox-date {
+      display: inline-flex;
+      width: fit-content;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255, 214, 232, 0.58);
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+
+    .lightbox-title {
+      margin: 0 0 8px;
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+    }
+
+    .lightbox-caption {
+      margin: 0;
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+
+    .lightbox-count {
+      margin-top: 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: rgba(90, 90, 90, 0.82);
+    }
+
+    .lightbox-thumbs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .lightbox-thumb {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+      background: rgba(255,255,255,0.8);
+      padding: 0;
+      transition: 0.2s ease;
+    }
+
+    .lightbox-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .lightbox-thumb.active {
+      border-color: var(--lavender-2);
+      box-shadow: 0 8px 18px rgba(208, 179, 245, 0.2);
+    }
+
+    .lightbox-thumb:hover {
+      transform: translateY(-1px);
+    }
+
+    .lightbox-close {
+      align-self: flex-end;
+      border: none;
+      background: rgba(0,0,0,0.06);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .lightbox-close:hover {
+      background: rgba(0,0,0,0.1);
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero-grid,
+      .lightbox-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar {
+        border-radius: 24px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-card {
+        padding: 44px 18px 24px;
+        border-radius: 26px;
+      }
+
+      .topbar {
+        position: static;
+        padding: 14px;
+      }
+
+      .nav {
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .counter-meta {
+        grid-template-columns: 1fr;
+      }
+
+      .lightbox-thumbs {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .section-head {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-blur" aria-hidden="true">
+    <div class="blob one"></div>
+    <div class="blob two"></div>
+    <div class="blob three"></div>
+  </div>
+
+  <header class="hero" id="top">
+    <div class="container">
+      <div class="topbar">
+        <div class="brand">💗 우리의 100일 갤러리</div>
+        <nav class="nav">
+          <a href="#story">소개</a>
+          <a href="#gallery">갤러리</a>
+          <a href="#note">메시지</a>
+        </nav>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-eyebrow">🌸 pastel love archive</div>
+            <h1>경혁 &amp; 예나의<br />100일 이야기</h1>
+            <p>
+              함께 보낸 시간들을 담아둔, 예나와 경혁이의 온라인 갤러리
+            </p>
+            <div class="hero-actions">
+              <a class="btn primary" href="#gallery">사진 보러 가기</a>
+              <a class="btn secondary" href="#note">편지 구경하기</a>
+            </div>
+          </div>
+
+          <aside class="counter-card" aria-label="디데이 정보">
+            <div class="counter-label">우리의 시간</div>
+            <div class="counter-value" id="dayCounter">D+100</div>
+            <div class="counter-sub" id="counterText">사랑이 시작된 날부터 함께 걸어온 시간</div>
+            <div class="counter-meta">
+              <div class="meta-box">
+                <div class="meta-title">시작한 날</div>
+                <div class="meta-value" id="startDateText">2026.02.22</div>
+              </div>
+              <div class="meta-box">
+                <div class="meta-title">오늘 날짜</div>
+                <div class="meta-value" id="todayText">-</div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="story">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">함께 만든 작은 기록들</h2>
+            <p class="section-desc">
+              100일 동안의 순간을 모아 보기
+            </p>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat-card">
+            <div class="label">함께한 날짜</div>
+            <div class="value" id="statDays">100일</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">기록된 추억</div>
+            <div class="value" id="statPhotos">9개의 순간</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">100일 히스토리 갤러리</h2>
+            <p class="section-desc">
+              아래 사진 카드를 클릭하면 더 크게 볼 수 있어요.
+            </p>
+          </div>
+        </div>
+
+        <div class="gallery-toolbar">
+          <div class="toolbar-note">📷 같은 날짜의 사진이 여러 장이면 카드 오른쪽 위에 +개수 배지가 표시됩니다.</div>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <!-- Gallery items are rendered by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <section id="note">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">우리에게 남기는 짧은 편지</h2>
+          </div>
+        </div>
+        <div class="love-note">
+          <p>
+            함께한 100일 동안 너와 보낸 모든 장면이 내 하루를 더 다정하게 만들었어.
+            사진 속 웃음도, 무심한 듯 손을 잡아주던 순간도, 평범한 하루를 특별하게 만든 건 늘 너였어.
+            앞으로의 계절도 지금처럼 천천히, 오래, 예쁘게 함께하자. 💕
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-box">
+        © 2026 Our Love Archive · 오늘이 바로 우리의 100일
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="맨 위로 이동">↑</button>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="사진 크게 보기">
+    <div class="lightbox-dialog">
+      <div class="lightbox-grid">
+        <div class="lightbox-image-wrap">
+          <img class="lightbox-image" id="lightboxImage" src="" alt="확대된 추억 사진" />
+        </div>
+        <div class="lightbox-content">
+          <div>
+            <button class="lightbox-close" id="closeLightbox" aria-label="닫기">✕</button>
+            <div class="lightbox-date" id="lightboxDate"></div>
+            <h3 class="lightbox-title" id="lightboxTitle"></h3>
+            <p class="lightbox-caption" id="lightboxCaption"></p>
+            <div class="lightbox-count" id="lightboxCount"></div>
+            <div class="lightbox-thumbs" id="lightboxThumbs"></div>
+          </div>
+          <div style="opacity: 0.72; font-size: 0.92rem;">
+            같은 날짜에 여러 장이 있으면 아래 썸네일을 눌러 바꿔 볼 수 있어요.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================
+       CUSTOMIZATION GUIDE
+       --------------------------------------------
+       1) Change couple names/title:
+          - Edit the hero title in the <h1>
+       2) Change relationship start date:
+          - Update RELATIONSHIP_START below
+       3) Add or replace photos:
+          - Edit the galleryItems array
+          - Replace image URLs with your own photos
+       4) Change messages/captions:
+          - Edit title, date, and caption fields below
+       ============================================ */
+
+    // Relationship start date (YYYY-MM-DD)
+    const RELATIONSHIP_START = '2026-02-22';
+
+    // Gallery data
+    // 같은 날짜 사진을 여러 장 넣고 싶다면 images 배열에 추가하면 됩니다.
+    const galleryItems = [
+      {
+        images: [
+          'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1200&q=80',
+          'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1200&q=80',
+          'https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=1200&q=80'
+        ],
+        date: 'Day 01 · 2026.02.22',
+        title: '처음 시작된 날',
+        caption: '서로의 하루가 궁금해지기 시작한, 가장 설레는 첫 장면.'
+      },
+      {
+        images: [
+          'https://images.unsplash.com/photo-1518623489648-a173ef7824f3?auto=format&fit=crop&w=1200&q=80',
+          'https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1200&q=80'
+        ],
+        date: 'Day 08 · 2026.03.01',
+        title: '첫 데이트 산책',
+        caption: '나란히 걷는 속도가 이렇게 잘 맞을 수 있다는 걸 알게 된 날.'
+      },
+      {
+        images: [
+          'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1200&q=80'
+        ],
+        date: 'Day 16 · 2026.03.09',
+        title: '따뜻한 카페 오후',
+        caption: '오래 이야기해도 지루하지 않았던, 달콤하고 포근한 시간.'
+      },
+      {
+        images: [
+          'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1200&q=80'
+        ],
+        date: 'Day 24 · 2026.03.17',
+        title: '장난기 가득한 순간',
+        caption: '서로의 웃음 포인트를 알아가던 귀엽고 편안한 기억.'
+      },
+      {
+        images: [
+          'https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=1200&q=80',
+          'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=1200&q=80'
+        ],
+        date: 'Day 37 · 2026.03.30',
+        title: '벚꽃을 기다리며',
+        caption: '아직 피지 않은 봄도 너와 함께라면 충분히 아름다웠어.'
+      },
+      {
+        images: [
+          'https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1200&q=80'
+        ],
+        date: 'Day 51 · 2026.04.13',
+        title: '서로를 찍어주던 날',
+        caption: '카메라보다 서로의 표정을 더 많이 바라보게 됐던 순간.'
+      },
+      {
+        images: [
+          'https://images.unsplash.com/photo-1516302752625-fcc3c50ae61f?auto=format&fit=crop&w=1200&q=80'
+        ],
+        date: 'Day 66 · 2026.04.28',
+        title: '야경 속의 우리',
+        caption: '반짝이는 도시 불빛 아래에서 더 또렷해진 마음.'
+      },
+      {
+        images: [
+          'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=1200&q=80'
+        ],
+        date: 'Day 82 · 2026.05.14',
+        title: '작은 여행의 기억',
+        caption: '익숙한 일상 밖에서도 가장 편한 사람이 너라는 걸 느꼈어.'
+      },
+      {
+        images: [
+          'https://images.unsplash.com/photo-1516589091380-5d8e87df6999?auto=format&fit=crop&w=1200&q=80',
+          'https://images.unsplash.com/photo-1516302752625-fcc3c50ae61f?auto=format&fit=crop&w=1200&q=80'
+        ],
+        date: 'Day 100 · 2026.06.01',
+        title: '우리의 100일',
+        caption: '매일이 특별하진 않아도, 너와 함께라서 모두 소중했던 100일.'
+      }
+    ];
+
+    const galleryGrid = document.getElementById('galleryGrid');
+    const dayCounter = document.getElementById('dayCounter');
+    const counterText = document.getElementById('counterText');
+    const startDateText = document.getElementById('startDateText');
+    const todayText = document.getElementById('todayText');
+    const statDays = document.getElementById('statDays');
+    const statPhotos = document.getElementById('statPhotos');
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightboxImage');
+    const lightboxDate = document.getElementById('lightboxDate');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const lightboxCount = document.getElementById('lightboxCount');
+    const lightboxThumbs = document.getElementById('lightboxThumbs');
+    const closeLightbox = document.getElementById('closeLightbox');
+    const backToTop = document.getElementById('backToTop');
+
+    let currentLightboxItem = null;
+    let currentLightboxPhotoIndex = 0;
+
+    function formatDate(date) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, '0');
+      const day = String(date.getDate()).padStart(2, '0');
+      return `${year}.${month}.${day}`;
+    }
+
+    function getTotalPhotoCount() {
+      return galleryItems.reduce((total, item) => total + item.images.length, 0);
+    }
+
+    function calculateDDay() {
+      const start = new Date(`${RELATIONSHIP_START}T00:00:00`);
+      const today = new Date();
+
+      // Normalize to local midnight to avoid timezone issues.
+      const startMid = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+      const todayMid = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+
+      const diffTime = todayMid - startMid;
+      const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24)) + 1;
+
+      dayCounter.textContent = `D+${diffDays}`;
+      counterText.textContent = `${diffDays}일 동안 함께 쌓아온 우리만의 이야기`;
+      startDateText.textContent = formatDate(startMid);
+      todayText.textContent = formatDate(todayMid);
+      statDays.textContent = `${diffDays}일`;
+      statPhotos.textContent = `${getTotalPhotoCount()}장의 사진`;
+    }
+
+    function renderGallery() {
+      galleryGrid.innerHTML = galleryItems.map((item, index) => {
+        const coverImage = item.images[0];
+        const extraCount = item.images.length - 1;
+
+        return `
+          <article class="gallery-card" data-index="${index}" tabindex="0" aria-label="${item.title} 사진 ${item.images.length}장 보기">
+            <div class="card-media">
+              <img src="${coverImage}" alt="${item.title}" loading="lazy" />
+              ${extraCount > 0 ? `<div class="card-count-badge">+${extraCount}</div>` : ''}
+              <div class="card-overlay"></div>
+            </div>
+            <div class="card-body">
+              <div class="card-date">${item.date}</div>
+              <h3 class="card-title">${item.title}</h3>
+              <p class="card-text">${item.caption}</p>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.gallery-card').forEach(card => {
+        card.addEventListener('click', () => openLightbox(Number(card.dataset.index)));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openLightbox(Number(card.dataset.index));
+          }
+        });
+      });
+    }
+
+    function renderLightboxThumbs(item) {
+      lightboxThumbs.innerHTML = item.images.map((image, index) => `
+        <button class="lightbox-thumb ${index === currentLightboxPhotoIndex ? 'active' : ''}" data-thumb-index="${index}" aria-label="${index + 1}번째 사진 보기">
+          <img src="${image}" alt="${item.title} ${index + 1}" />
+        </button>
+      `).join('');
+
+      document.querySelectorAll('.lightbox-thumb').forEach(button => {
+        button.addEventListener('click', () => setLightboxImage(Number(button.dataset.thumbIndex)));
+      });
+    }
+
+    function setLightboxImage(photoIndex) {
+      if (!currentLightboxItem) return;
+
+      currentLightboxPhotoIndex = photoIndex;
+      lightboxImage.src = currentLightboxItem.images[photoIndex];
+      lightboxImage.alt = `${currentLightboxItem.title} ${photoIndex + 1}`;
+      lightboxCount.textContent = `${photoIndex + 1} / ${currentLightboxItem.images.length}`;
+
+      document.querySelectorAll('.lightbox-thumb').forEach((thumb, index) => {
+        thumb.classList.toggle('active', index === photoIndex);
+      });
+    }
+
+    function openLightbox(index) {
+      const item = galleryItems[index];
+      if (!item) return;
+
+      currentLightboxItem = item;
+      currentLightboxPhotoIndex = 0;
+      lightboxDate.textContent = item.date;
+      lightboxTitle.textContent = item.title;
+      lightboxCaption.textContent = item.caption;
+      renderLightboxThumbs(item);
+      setLightboxImage(0);
+      lightbox.classList.add('show');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      lightbox.classList.remove('show');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      currentLightboxItem = null;
+      currentLightboxPhotoIndex = 0;
+    }
+
+    closeLightbox.addEventListener('click', closeModal);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('show')) {
+        closeModal();
+      }
+    });
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        backToTop.classList.add('show');
+      } else {
+        backToTop.classList.remove('show');
+      }
+    });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    calculateDDay();
+    renderGallery();
+  </script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
