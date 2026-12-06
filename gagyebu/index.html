@@ -2891,6 +2891,7 @@ details.plan summary{font-size:14px}
 })();
 </script>
 <script>
+const APP_VERSION = "2026.12.06-3";
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(()=>{}));
 /* 상단 상태바 색을 화면 맨 위 배경색(계절 색)과 맞춤 */
 (function(){
@@ -2906,6 +2907,7 @@ addEventListener("DOMContentLoaded", () => {
   b.style.cssText = "display:block;margin:24px auto 0;border:none;background:none;color:var(--muted);text-decoration:underline;font:inherit;font-size:14px;padding:10px";
   b.onclick = () => { if (confirm("로그아웃할까요? 기록은 서버에 그대로 남아 있어요.")) window.gagyebuSignOut(); };
   set.append(b);
+  const v = document.createElement("div"); v.textContent = "앱 버전 " + APP_VERSION; v.style.cssText = "text-align:center;color:var(--muted-2);font-size:12px;margin-top:4px"; set.append(v);
 });
 </script>
 </body>
