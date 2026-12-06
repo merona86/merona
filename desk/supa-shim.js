@@ -72,7 +72,7 @@
 
   if (sb) {
     sb.auth.onAuthStateChange((ev, s) => {
-      if (s && !session) { session = s; hideLogin(); resolveUser(s.user.id); }
+      if (s && !session) { session = s; hideLogin(); resolveUser(s.user.id); warmExport(); }
       if (ev === "SIGNED_OUT") { clearCache(); location.reload(); }
     });
     const start = () => sb.auth.getSession().then(({ data }) => { if (!data.session) loginUI(); });
@@ -177,14 +177,27 @@
   function refreshAll() {
     collSubs.forEach(emitCollection);
     docSubs.forEach(emitDoc);
+    warmExport();
   }
   function matches(name) {
     return collSubs.filter((s) => name.startsWith(s.prefix)).concat([]).concat(docSubs.filter((s) => s.name === name));
   }
 
+  /* 백업 내보내기는 클릭 즉시 파일을 저장해야 해서(브라우저 보안), 미리 받아 둔 사본을 써요. */
+  let exportCache = null;
+  async function warmExport() {
+    if (!session) return;
+    try {
+      const { data, error } = await sb.from("docs").select("name,data").like("name", NS + "%");
+      if (error) return;
+      const docs = {};
+      (data || []).forEach((r) => { docs[r.name.slice(NS.length)] = r.data; });
+      exportCache = { app: "desk", version: 1, exportedAt: new Date().toISOString(), docs };
+    } catch (e) {}
+  }
+
   let channel = null;
-  function ensureChannel(uid) {
-    if (channel) return;
+  function ensureChannel(uid) {    if (channel) return;
     channel = sb.channel("desk-docs-" + uid)
       .on("postgres_changes", { event: "*", schema: "public", table: "docs", filter: "user_id=eq." + uid }, (p) => {
         const row = (p.new && p.new.name) ? p.new : (p.old && p.old.name ? p.old : null);
@@ -204,7 +217,6 @@
     const sub = (cb, onErr) => {
       const s = { prefix, q, cb, err: onErr, sig: null };
       collSubs.push(s);
-      const cached = (q.filters || []).length || q.limit ? null : null;
       readCollection(prefix).then((rows) => {
         const picked = applyQuery(rows, q);
         s.sig = JSON.stringify(picked.map((r) => [r.id, r.data]));
@@ -267,11 +279,9 @@
 
   /* ---------- 전체 백업 (JSON 내보내기·불러오기) ---------- */
   async function exportAll() {
-    const { data, error } = await sb.from("docs").select("name,data").like("name", NS + "%");
-    if (error) throw error;
-    const docs = {};
-    (data || []).forEach((r) => { docs[r.name.slice(NS.length)] = r.data; });
-    return { app: "desk", version: 1, exportedAt: new Date().toISOString(), docs };
+    await warmExport();
+    if (!exportCache) throw new Error("내보낼 자료를 불러오지 못했어요");
+    return exportCache;
   }
   async function importAll(obj) {
     if (!obj || obj.app !== "desk" || !obj.docs || typeof obj.docs !== "object") { const e = new Error("백업 파일 형식이 아니에요"); e.code = "bad_format"; throw e; }
@@ -284,17 +294,18 @@
       n += chunk.length;
     }
     later();
+    await warmExport();
     return n;
   }
 
   window.deskSignOut = () => sb && sb.auth.signOut();
-  window.deskBackup = { exportAll, importAll };
+  window.deskBackup = { exportAll, importAll, cached: () => exportCache };
   window.claude = {
     async use(name) {
       if (name === "downloads") return downloads;
       if (!sb) throw new Error("not configured");
       const uid = await userReady;
-      if (name === "db") return { doc: (p) => docRef(docName(p)), collection: (n) => collectionRef(n) };
+  if (name === "db") return { doc: (p) => docRef(docName(p)), collection: (n) => collectionRef(n) };
       if (name === "user") return {
         id: async () => uid,
         isOwner: async () => true,

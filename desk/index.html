@@ -3065,17 +3065,20 @@ function buildXlsx(sheets, author) {
     document.body.appendChild(a); a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   }
+  function saveNow(data) {
+    var n = Object.keys(data.docs || {}).length;
+    var d = new Date(); var p = function (v) { return String(v).padStart(2, "0"); };
+    saveFile("데스크_백업_" + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + "-" + p(d.getHours()) + p(d.getMinutes()) + ".json", JSON.stringify(data));
+    msg(n + "개 항목을 파일로 저장했어요.");
+  }
   document.addEventListener("click", async function (e) {
     if (e.target.closest("#setExport")) {
       if (!window.deskBackup) { msg("로그인한 뒤에 저장할 수 있어요."); return; }
+      var cached = window.deskBackup.cached && window.deskBackup.cached();
+      if (cached) { saveNow(cached); return; }
       msg("내보내는 중…");
-      try {
-        var data = await window.deskBackup.exportAll();
-        var n = Object.keys(data.docs || {}).length;
-        var d = new Date(); var p = function (v) { return String(v).padStart(2, "0"); };
-        saveFile("데스크_백업_" + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + "-" + p(d.getHours()) + p(d.getMinutes()) + ".json", JSON.stringify(data));
-        msg(n + "개 항목을 파일로 저장했어요.");
-      } catch (err) { msg("내보내지 못했어요: " + (err && err.message ? err.message : err)); }
+      try { saveNow(await window.deskBackup.exportAll()); }
+      catch (err) { msg("내보내지 못했어요: " + (err && err.message ? err.message : err)); }
     }
     if (e.target.closest("#setImport")) { var f = $("setImportFile"); if (f) f.click(); }
     if (e.target.closest("#setSignOut")) { if (confirm("로그아웃할까요? 기록은 서버에 그대로 남아 있어요.")) window.deskSignOut && window.deskSignOut(); }
