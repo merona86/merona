@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>가계부</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -604,8 +604,8 @@ details summary::after{color:var(--muted-2)}
 .toast button{background:transparent;color:var(--accent)}
 
 /* ===== 계절 헤더 C1: 텍스트 헤더 + 화면 위쪽 계절 물들이기 + 계절 효과 (보이는 모양만) ===== */
-html{background:linear-gradient(180deg,var(--s-soft) 0,var(--bg) 300px) no-repeat,var(--s-soft)!important;padding-top:env(safe-area-inset-top,0px)}
-body{background:linear-gradient(180deg,var(--s-soft) 0,var(--bg) 300px) no-repeat,var(--bg)!important}
+html{background:linear-gradient(180deg,var(--s-soft,var(--s-tint)) 0,var(--bg) 300px) no-repeat,var(--s-soft,var(--s-tint))!important;padding-top:env(safe-area-inset-top,0px)}
+body{background:linear-gradient(180deg,var(--s-soft,var(--s-tint)) 0,var(--bg) 300px) no-repeat,var(--s-soft,var(--s-tint))!important}
 main{position:relative;z-index:1}
 .deco{display:none!important}
 .season-hero{background:none!important;box-shadow:none!important;min-height:auto!important;padding:6px 4px 2px!important;overflow:visible!important}
