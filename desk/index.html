@@ -3060,11 +3060,6 @@ function buildXlsx(sheets, author) {
   function msg(t) { var m = $("setDataMsg"); if (m) m.textContent = t; }
   function saveFile(name, text) {
     var blob = new Blob([text], { type: "application/json" });
-    var file = new File([blob], name, { type: "application/json" });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      navigator.share({ files: [file] }).catch(function () {});
-      return;
-    }
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob); a.download = name;
     document.body.appendChild(a); a.click();
