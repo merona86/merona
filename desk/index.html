@@ -575,6 +575,31 @@ mark { background: var(--apricot); color: var(--ink); border-radius: 3px; paddin
 /* 할 일 입력: 평소엔 한 줄, 입력을 시작하면 날짜·분류 펼침 */
 #addTaskForm:not(.expanded) > :not(#addTaskTitle):not(#addDup) { display: none; }
 #addTaskForm:not(.expanded) { padding: 6px; }
+
+/* ── 날짜·월 고르기 창 ── */
+.tb-nav .lbl.pick { border: 1px solid transparent; background: none; font: inherit; font-weight: 600; color: inherit; padding: 6px 10px; border-radius: 10px; cursor: pointer; }
+.tb-nav .lbl.pick:hover, .tb-nav .lbl.pick[aria-expanded="true"] { background: var(--soft); border-color: var(--line); }
+.tb-nav .lbl.pick small { color: var(--muted); font-size: 10px; margin-left: 2px; }
+.dpop { position: fixed; z-index: 60; width: 300px; background: #FFFFFF; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 12px 32px rgba(0,0,0,0.14); padding: 14px; }
+.dpop .hd { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
+.dpop .hd select { font: inherit; font-weight: 700; border: 1px solid var(--line); border-radius: 8px; padding: 5px 6px; background: #fff; }
+.dpop .hd .sp { flex: 1; }
+.dpop .hd button { border: 1px solid var(--line); background: #fff; border-radius: 8px; width: 30px; height: 30px; cursor: pointer; font-size: 15px; }
+.dpop .wk, .dpop .days { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; }
+.dpop .wk span { font-size: 11.5px; color: var(--muted); font-weight: 600; padding: 4px 0; }
+.dpop .wk span:first-child { color: var(--late); }
+.dpop .days button { border: none; background: none; font: inherit; font-size: 13.5px; height: 36px; border-radius: 10px; cursor: pointer; color: var(--ink); }
+.dpop .days button:hover { background: var(--soft); }
+.dpop .days button.out { color: #C5C8CE; }
+.dpop .days button.td { font-weight: 800; color: var(--coral); }
+.dpop .days button.on { background: var(--coral); color: #fff; font-weight: 700; }
+.dpop .months { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.dpop .months button { border: 1px solid var(--line); background: #fff; font: inherit; font-size: 14px; height: 40px; border-radius: 10px; cursor: pointer; }
+.dpop .months button.td { color: var(--coral); font-weight: 800; }
+.dpop .months button.on { background: var(--coral); border-color: var(--coral); color: #fff; font-weight: 700; }
+.dpop .ft { display: flex; justify-content: flex-end; margin-top: 10px; }
+.dpop .ft button { border: none; background: var(--soft); color: var(--ink); font: inherit; font-size: 13px; font-weight: 700; padding: 7px 12px; border-radius: 8px; cursor: pointer; }
+@media (max-width: 860px) { .dpop { left: 12px !important; right: 12px; width: auto; } }
 /* ── 계산서 ── */
 .iv-sum { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; background: var(--soft); border: 1px solid var(--line-soft); border-radius: 10px; padding: 12px 14px; margin: 6px 0 4px; }
 .iv-sum-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
@@ -614,7 +639,7 @@ mark { background: var(--apricot); color: var(--ink); border-radius: 3px; paddin
       <div class="brand-text"><b>예나의 Workspace</b></div>
     </div>
     <nav class="menu" id="menu">
-      <button type="button" data-view="today"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12l3 3 5-6"/></svg><span>오늘</span><em id="cntToday" hidden></em></button>
+      <button type="button" data-view="today"><svg class="i" viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-6h-6v6H5.5A1.5 1.5 0 0 1 4 19z"/></svg><span>홈</span><em id="cntToday" hidden></em></button>
       <button type="button" data-view="calendar"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>달력</span></button>
       <button type="button" data-view="projects"><svg class="i" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>프로젝트</span></button>
       <button type="button" data-view="invoices"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span>기안/전표</span><em id="cntInv" hidden></em></button>
@@ -1272,7 +1297,7 @@ function buildXlsx(sheets, author) {
   const CAL_THEMES = [["yellow", "기본 (코랄·노랑)", "#D94F48", "#FFF6F0", "#F6C445"], ["coral", "코랄", "#D94F48", "#FFF6F0", "#D94F48"], ["mint", "민트", "#2A8F6D", "#F0F8F4", "#2A8F6D"], ["sky", "하늘", "#2F6FB8", "#F1F6FC", "#2F6FB8"], ["lavender", "라벤더", "#7559C2", "#F6F3FD", "#7559C2"], ["mono", "모노", "#3A3633", "#F6F4F2", "#292524"]];
   const applyCalTheme = () => { const t = prefs.calTheme || "yellow"; if (t === "yellow") delete $("app").dataset.cal; else $("app").dataset.cal = t; };
   const VIEWS = ["today", "calendar", "projects", "invoices", "meetings", "learnings", "evidence", "archive", "settings"];
-  const TITLES = { today: "오늘", calendar: "달력", projects: "프로젝트", routines: "반복 업무", invoices: "기안/전표", meetings: "회의록", learnings: "배운 점", evidence: "근거 자료", archive: "업무일지 모음", settings: "설정" };
+  const TITLES = { today: "홈", calendar: "달력", projects: "프로젝트", routines: "반복 업무", invoices: "기안/전표", meetings: "회의록", learnings: "배운 점", evidence: "근거 자료", archive: "업무일지 모음", settings: "설정" };
   let view = "today";
   let D = todayStr();                       // 오늘 화면에서 보고 있는 날짜
   let todayFilter = "all";
@@ -1450,9 +1475,9 @@ function buildXlsx(sheets, author) {
   const IC = { L: '<svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>', R: '<svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>' };
   function renderNav(T) {
     const nav = $("tbNav");
-    if (view === "today") nav.innerHTML = `<button type="button" class="btn icon" data-nav="-1" aria-label="이전 날">${IC.L}</button><span class="lbl">${label(D)}</span><button type="button" class="btn icon" data-nav="1" aria-label="다음 날">${IC.R}</button>${D !== T ? `<button type="button" class="btn sm" data-nav="today">오늘</button>` : ""}`;
-    else if (view === "calendar") { const [y, m] = calMonth.split("-").map(Number); nav.innerHTML = `<button type="button" class="btn icon" data-nav="-1" aria-label="이전 달">${IC.L}</button><span class="lbl">${y}년 ${m}월</span><button type="button" class="btn icon" data-nav="1" aria-label="다음 달">${IC.R}</button><button type="button" class="btn sm" data-nav="today">오늘</button>`; }
-    else if (view === "invoices") nav.innerHTML = `<button type="button" class="btn icon" data-ivnav="-1" aria-label="이전 달">${IC.L}</button><span class="lbl">${ivMonthLbl(invMonth)}</span><button type="button" class="btn icon" data-ivnav="1" aria-label="다음 달">${IC.R}</button>${invMonth !== T.slice(0, 7) ? `<button type="button" class="btn sm" data-ivnav="0">이번 달</button>` : ""}`;
+    if (view === "today") nav.innerHTML = `<button type="button" class="btn icon" data-nav="-1" aria-label="이전 날">${IC.L}</button><button type="button" class="lbl pick" data-pick="day" title="날짜 고르기">${label(D)} <small>▾</small></button><button type="button" class="btn icon" data-nav="1" aria-label="다음 날">${IC.R}</button>${D !== T ? `<button type="button" class="btn sm" data-nav="today">오늘</button>` : ""}`;
+    else if (view === "calendar") { const [y, m] = calMonth.split("-").map(Number); nav.innerHTML = `<button type="button" class="btn icon" data-nav="-1" aria-label="이전 달">${IC.L}</button><button type="button" class="lbl pick" data-pick="calmonth" title="월 고르기">${y}년 ${m}월 <small>▾</small></button><button type="button" class="btn icon" data-nav="1" aria-label="다음 달">${IC.R}</button><button type="button" class="btn sm" data-nav="today">오늘</button>`; }
+    else if (view === "invoices") nav.innerHTML = `<button type="button" class="btn icon" data-ivnav="-1" aria-label="이전 달">${IC.L}</button><button type="button" class="lbl pick" data-pick="ivmonth" title="월 고르기">${ivMonthLbl(invMonth)} <small>▾</small></button><button type="button" class="btn icon" data-ivnav="1" aria-label="다음 달">${IC.R}</button>${invMonth !== T.slice(0, 7) ? `<button type="button" class="btn sm" data-ivnav="0">이번 달</button>` : ""}`;
     else nav.innerHTML = "";
   }
   $("tbNav").addEventListener("click", (e) => {
@@ -1466,6 +1491,54 @@ function buildXlsx(sheets, author) {
     }
   });
   async function setDay(d) { await jDeb.flush(); D = d; sel.today = null; render(); }
+  // ── 날짜·월 고르기 창: 홈(날짜), 기안/전표·달력(월) ──
+  let dpopEl = null;
+  function closePicker() { if (dpopEl) { dpopEl.remove(); dpopEl = null; } document.querySelectorAll(".lbl.pick").forEach((b) => b.setAttribute("aria-expanded", "false")); }
+  function openPicker(anchor, mode, value, onPick) {
+    closePicker();
+    const T = todayStr(), el = document.createElement("div"); el.className = "dpop"; el.setAttribute("role", "dialog");
+    let y = Number(value.slice(0, 4)), m = Number(value.slice(5, 7));
+    const yrs = []; for (let k = Number(T.slice(0, 4)) - 3; k <= Number(T.slice(0, 4)) + 2; k++) yrs.push(k);
+    if (!yrs.includes(y)) yrs.push(y), yrs.sort();
+    const pad = (n) => String(n).padStart(2, "0");
+    const draw = () => {
+      const ysel = `<select data-y>${yrs.map((k) => `<option value="${k}" ${k === y ? "selected" : ""}>${k}년</option>`).join("")}</select>`;
+      if (mode === "day") {
+        const first = new Date(Date.UTC(y, m - 1, 1)), start = addDays(first.toISOString().slice(0, 10), -first.getUTCDay());
+        let cells = ""; for (let i = 0; i < 42; i++) { const d = addDays(start, i), out = Number(d.slice(5, 7)) !== m; cells += `<button type="button" data-d="${d}" class="${out ? "out" : ""} ${d === T ? "td" : ""} ${d === value ? "on" : ""}">${Number(d.slice(8))}</button>`; }
+        el.innerHTML = `<div class="hd">${ysel}<select data-m>${Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}" ${i + 1 === m ? "selected" : ""}>${i + 1}월</option>`).join("")}</select><span class="sp"></span><button type="button" data-step="-1" aria-label="이전 달">‹</button><button type="button" data-step="1" aria-label="다음 달">›</button></div>
+          <div class="wk">${"일월화수목금토".split("").map((w) => `<span>${w}</span>`).join("")}</div><div class="days">${cells}</div>
+          <div class="ft"><button type="button" data-d="${T}">오늘로</button></div>`;
+      } else {
+        const curYm = T.slice(0, 7);
+        el.innerHTML = `<div class="hd">${ysel}<span class="sp"></span><button type="button" data-ystep="-1" aria-label="이전 해">‹</button><button type="button" data-ystep="1" aria-label="다음 해">›</button></div>
+          <div class="months">${Array.from({ length: 12 }, (_, i) => { const ym = `${y}-${pad(i + 1)}`; return `<button type="button" data-ym="${ym}" class="${ym === curYm ? "td" : ""} ${ym === value ? "on" : ""}">${i + 1}월</button>`; }).join("")}</div>
+          <div class="ft"><button type="button" data-ym="${curYm}">이번 달로</button></div>`;
+      }
+    };
+    draw();
+    el.addEventListener("change", (e) => { if (e.target.matches("[data-y]")) { y = Number(e.target.value); if (!yrs.includes(y)) yrs.push(y); draw(); } if (e.target.matches("[data-m]")) { m = Number(e.target.value); draw(); } });
+    el.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const st = e.target.closest("[data-step]"); if (st) { m += Number(st.dataset.step); if (m < 1) { m = 12; y--; } if (m > 12) { m = 1; y++; } if (!yrs.includes(y)) yrs.push(y), yrs.sort(); draw(); return; }
+      const ys = e.target.closest("[data-ystep]"); if (ys) { y += Number(ys.dataset.ystep); if (!yrs.includes(y)) yrs.push(y), yrs.sort(); draw(); return; }
+      const d = e.target.closest("[data-d]"); if (d) { closePicker(); onPick(d.dataset.d); return; }
+      const ym = e.target.closest("[data-ym]"); if (ym) { closePicker(); onPick(ym.dataset.ym); }
+    });
+    document.body.appendChild(el); dpopEl = el;
+    const r = anchor.getBoundingClientRect(); el.style.top = (r.bottom + 6) + "px"; el.style.left = Math.max(12, Math.min(r.left, innerWidth - el.offsetWidth - 12)) + "px";
+    anchor.setAttribute("aria-expanded", "true");
+  }
+  document.addEventListener("click", (e) => { if (dpopEl && !dpopEl.contains(e.target) && !e.target.closest(".lbl.pick")) closePicker(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && dpopEl) closePicker(); });
+  $("tbNav").addEventListener("click", (e) => {
+    const p = e.target.closest("[data-pick]"); if (!p) return;
+    if (dpopEl) { closePicker(); return; }
+    if (p.dataset.pick === "day") openPicker(p, "day", D, (d) => setDay(d));
+    if (p.dataset.pick === "ivmonth") openPicker(p, "month", invMonth, (ym) => { flushAll(); invMonth = ym; ivCopyShown = false; render(); });
+    if (p.dataset.pick === "calmonth") openPicker(p, "month", calMonth, (ym) => { calMonth = ym; calSel = ym === todayStr().slice(0, 7) ? todayStr() : ym + "-01"; agStart = calSel; render(); });
+  });
+
 
   // ── 필터 줄 ──
   function setFilters(html) { if ($("filters").dataset.html !== html) { $("filters").innerHTML = html; $("filters").dataset.html = html; } }
